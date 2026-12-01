@@ -32,7 +32,8 @@ const faqs = [
   { q: "Is the first ride really free?", a: "Yes. Your first ride on Tooranto is on us, and so is every 11th ride after that. No codes to remember." },
   { q: "How do Women Captains rides work?", a: "After dark, women riders can choose a verified woman captain for their ride. Every Tooranto ride also has an OTP to start and an SOS button." },
   { q: "How much will rides cost?", a: "You'll always see the fare before you book, so there are no surprises at the drop. Exact fares will be in the app at launch." },
-  { q: "How do I become a captain?", a: "Switch the form to “I want to drive” and leave your number. Captains pay nothing for their first 6 months, then a simple ₹500 pass." },
+  { q: "How do I become a captain?", a: "Switch the form to “I want to drive” and leave your number. Joining is free, and with the Captain Welcome Offer Tooranto takes zero commission, so 100% of every fare is yours." },
+  { q: "Does Tooranto take a cut of my fare?", a: "Not with the Captain Welcome Offer. Zero commission: what the rider pays is what you earn. Full details will be in the captain app." },
 ];
 
 const ring = Array.from({ length: 11 }, (_, i) => i);
@@ -78,7 +79,7 @@ export default function HomePage() {
             {[
               { big: "1st", small: "ride free for every rider" },
               { big: "11th", small: "ride free, every time" },
-              { big: "₹0", small: "for captains, first 6 months" },
+              { big: "100%", small: "of every fare goes to the captain" },
               { big: "OTP", small: "to start every single trip" },
             ].map((s, i) => (
               <Reveal key={s.big} className="band-item" delay={i * 90}>
@@ -107,7 +108,7 @@ export default function HomePage() {
           <div className="container">
             <Reveal className="head">
               <h2 className="title">Three taps. That's the whole idea.</h2>
-              <p className="sub">Get your pickup, set your ride, go. Scroll to see it play out.</p>
+              <p className="sub">Get your pickup, set your ride, go. Here's how a ride plays out.</p>
             </Reveal>
             <PhoneDemo />
           </div>
@@ -139,15 +140,23 @@ export default function HomePage() {
 
             <Reveal className="offer is-captain" as="article" delay={120}>
               <p className="offer-kicker">For captains</p>
-              <h2 className="offer-title">Six months free. Then just ₹500.</h2>
-              <p className="offer-text">Drive with Tooranto and pay nothing for your first six months. After that, a simple ₹500 pass keeps you on the road.</p>
-              <div className="offer-meter" aria-hidden="true">
-                {Array.from({ length: 6 }, (_, i) => (
-                  <span key={i} style={{ "--i": i } as CSSProperties}>
-                    M{i + 1}
-                  </span>
-                ))}
-                <span className="is-pass">₹500</span>
+              <h2 className="offer-title">Zero commission. 100% of the fare is yours.</h2>
+              <p className="offer-text">
+                With the Captain Welcome Offer, Tooranto takes no cut. What the rider pays is what you take home, ride after
+                ride.
+              </p>
+              <div className="split" aria-label="Fare split: 100% to the captain, 0% to Tooranto">
+                <div className="split-row">
+                  <span>Your share</span>
+                  <b>100%</b>
+                </div>
+                <div className="split-bar">
+                  <span className="split-fill" />
+                </div>
+                <div className="split-row is-dim">
+                  <span>Tooranto’s cut</span>
+                  <b>₹0</b>
+                </div>
               </div>
               <Link href="#join-captain" className="btn btn-white btn-lg">
                 Join as a captain <ArrowUpRight size={18} />
@@ -225,24 +234,26 @@ export default function HomePage() {
             <Reveal>
               <h2 className="title">Your vehicle. Your hours. Your city.</h2>
               <p className="sub">
-                Bike, auto and cab captains are welcome. Join before launch, pay nothing for six months, and start earning in{" "}
-                {site.city} from day one.
+                Bike, auto and cab captains are welcome. Joining is free, and with zero commission every rupee the rider pays
+                is yours. Sign up early and be first on the road in {site.city}.
               </p>
               <ul className="ticks">
+                <li><CircleCheck size={20} /> Keep 100% of every fare</li>
+                <li><CircleCheck size={20} /> Free to join, no registration fee</li>
                 <li><CircleCheck size={20} /> Upload documents from your phone</li>
                 <li><CircleCheck size={20} /> OTP-verified riders on every trip</li>
-                <li><CircleCheck size={20} /> One simple ₹500 pass after 6 months</li>
               </ul>
               <Link href="#join-captain" className="btn btn-primary btn-lg">
                 Register as a captain <ArrowUpRight size={18} />
               </Link>
             </Reveal>
             <Reveal className="captain-card" delay={150}>
-              <span className="captain-zero">₹0</span>
-              <span className="captain-for">for your first 6 months</span>
+              <span className="captain-badge">Captain Welcome Offer</span>
+              <span className="captain-zero">100%</span>
+              <span className="captain-for">of every fare is yours</span>
               <span className="captain-line" />
               <span className="captain-then">
-                then <b>₹500</b> pass
+                Commission <b>₹0</b>
               </span>
             </Reveal>
           </div>

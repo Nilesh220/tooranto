@@ -53,7 +53,16 @@ function MapBg({ route = false, rider = false }: { route?: boolean; rider?: bool
 /** Sticky phone that plays the three steps of booking as you scroll past them. */
 export default function PhoneDemo() {
   const [active, setActive] = useState(0);
+  const [picked, setPicked] = useState(false);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
+
+  // Phones: no scroll story, the steps play on their own (tap a tab to take over).
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 760px)");
+    if (picked || !mq.matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % steps.length), 3800);
+    return () => window.clearInterval(id);
+  }, [picked]);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -88,6 +97,24 @@ export default function PhoneDemo() {
       </ol>
 
       <div className="demo-phone-wrap">
+        <div className="demo-tabs" role="tablist" aria-label="Booking steps">
+          {steps.map((st, i) => (
+            <button
+              key={st.word}
+              type="button"
+              role="tab"
+              aria-selected={active === i}
+              className={`demo-tab ${active === i ? "is-on" : ""}`}
+              onClick={() => {
+                setPicked(true);
+                setActive(i);
+              }}
+            >
+              {st.word}
+              {active === i && !picked && <span className="demo-tab-timer" key={`t${i}`} />}
+            </button>
+          ))}
+        </div>
         <div className="phone" style={{ "--step": active } as CSSProperties}>
           <div className="phone-notch" />
           {/* Screen 1: pickup */}
@@ -162,6 +189,10 @@ export default function PhoneDemo() {
               </div>
             </div>
           </div>
+        </div>
+        <div className="demo-mtext" aria-live="polite">
+          <h3 className="demo-title">{steps[active]!.title}</h3>
+          <p className="demo-text">{steps[active]!.text}</p>
         </div>
         <p className="demo-note">Sample screens. Fares shown are examples only.</p>
       </div>

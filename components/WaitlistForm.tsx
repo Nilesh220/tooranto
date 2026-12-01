@@ -129,7 +129,7 @@ export default function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light
         {status === "error"
           ? message
           : role === "captain"
-            ? "Captains pay nothing for their first 6 months on Tooranto."
+            ? "Captain Welcome Offer: zero commission. Keep 100% of every fare."
             : "Your first ride is on us. No spam, just one message when we launch."}
       </p>
     </form>

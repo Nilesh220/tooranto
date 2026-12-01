@@ -381,7 +381,8 @@ type Running = { dispose: () => void };
 
 function setup(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const phone = window.innerWidth < 760;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -508,7 +509,8 @@ export function createCity(canvas: HTMLCanvasElement, opts: CityOptions = {}): R
   const sun = new THREE.DirectionalLight(night ? 0xa9bfff : 0xfff1dc, night ? 0.75 : 2.3);
   sun.position.set(-18, 30, 16);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const big = window.innerWidth >= 760;
+  sun.shadow.mapSize.set(big ? 2048 : 1024, big ? 2048 : 1024);
   sun.shadow.camera.left = -28;
   sun.shadow.camera.right = 28;
   sun.shadow.camera.top = 24;
@@ -759,7 +761,9 @@ export function createCity(canvas: HTMLCanvasElement, opts: CityOptions = {}): R
       W = w;
       H = h;
       const narrow = w < 760;
-      radius = (narrow ? 86 : w < 1100 ? 84 : 80) * (opts.zoom ?? 1);
+      // Narrow or tall frames need the camera further back to fit the whole city.
+      const aspectFix = Math.max(1, 1.15 / (w / h));
+      radius = (narrow ? 84 : w < 1100 ? 84 : 80) * aspectFix * (opts.zoom ?? 1);
       focusX = narrow ? 0 : (opts.focusX ?? 0);
     },
     (t, dt) => {

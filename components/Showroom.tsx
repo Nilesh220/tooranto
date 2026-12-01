@@ -17,6 +17,7 @@ const items: { id: ShowroomModel; name: string; line: string; points: string[]; 
 export default function Showroom() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const api = useRef<ShowroomApi | null>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
 
@@ -37,6 +38,12 @@ export default function Showroom() {
 
   useEffect(() => {
     api.current?.show(items[active]!.id);
+    // On phones the list is a sideways chip row: keep the active chip in view without moving the page.
+    const el = list.current;
+    const btn = el?.querySelectorAll<HTMLElement>(".sr-item")[active];
+    if (el && btn && el.scrollWidth > el.clientWidth) {
+      el.scrollTo({ left: btn.offsetLeft - (el.clientWidth - btn.clientWidth) / 2, behavior: "smooth" });
+    }
   }, [active]);
 
   useEffect(() => {
@@ -52,7 +59,7 @@ export default function Showroom() {
 
   return (
     <div className="showroom">
-      <ul className="sr-list" role="tablist" aria-label="Tooranto services">
+      <ul ref={list} className="sr-list" role="tablist" aria-label="Tooranto services">
         {items.map((it, i) => {
           const Icon = it.icon;
           const on = i === active;
@@ -90,6 +97,16 @@ export default function Showroom() {
         <div className="sr-caption">
           <span className="sr-caption-name">{items[active]!.name}</span>
           <span>Drag to turn</span>
+        </div>
+      </div>
+      <div className="sr-detail" aria-live="polite">
+        <p className="sr-detail-line">{items[active]!.line}</p>
+        <div className="sr-detail-points">
+          {items[active]!.points.map((pt) => (
+            <span key={pt}>
+              <CircleCheck size={16} /> {pt}
+            </span>
+          ))}
         </div>
       </div>
     </div>
