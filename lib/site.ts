@@ -17,7 +17,7 @@ export const site = {
    * Launch date and time in IST, used by the countdown.
    * Set to null to hide the countdown and show "Launching soon" instead.
    */
-  launchDate: "2027-01-01T09:00:00+05:30" as string | null,
+  launchDate: "2027-04-01T09:00:00+05:30" as string | null,
   description:
     "Tooranto is coming to Patna. Bike, auto and cab rides at fair prices, parcel delivery across the city, and safe rides with women captains at night. Join the waitlist and get your first ride free.",
 } as const;

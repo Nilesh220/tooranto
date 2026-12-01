@@ -22,9 +22,9 @@ Node 20.9 or newer. No other services are needed to run it.
 
 ## Things to change before going live
 
-1. **Launch date**: `lib/site.ts` → `launchDate`. It's set to 1 Jan 2027, 9:00 AM IST as a placeholder. Set it to `null` to hide the countdown.
-2. **Where sign-ups go**: copy `.env.example` to `.env.local` and set `WAITLIST_WEBHOOK_URL`. Without it, sign-ups only appear in the server log.
-3. **Contact email**: `lib/site.ts` → `email` (currently admin@tooranto.com).
+1. **Launch date**: `lib/site.ts` → `launchDate`. Currently set to 1 Apr 2027, 9:00 AM IST. Set it to `null` to hide the countdown.
+2. **Where sign-ups go (Supabase)**: `/api/waitlist` is connected to the Tooranto Supabase project (`cpqwygnbiqrchwehctoq.supabase.co`). If you run `supabase_waitlist.sql` in the Supabase SQL Editor, sign-ups save to `public.waitlist`; otherwise they save directly to `public.riders` (riders) and `public.captains` (captains). You can also set `WAITLIST_WEBHOOK_URL` in `.env.local` / Vercel for an extra webhook.
+3. **Contact email**: `lib/site.ts` → `email` (currently admin@tooranto.com) and `team` contacts.
 
 ### Saving sign-ups to a Google Sheet (free, 5 minutes)
 
