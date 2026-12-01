@@ -49,8 +49,9 @@ export default function HomePage() {
           <div className="hero-fade" aria-hidden="true" />
           <div className="container hero-inner">
             <div className="hero-copy">
-              <p className="hero-pill">
-                <span className="live-dot" aria-hidden="true" /> Launching soon in {site.city}
+              <p className="hero-kicker">
+                <span className="hero-date">01 Apr</span>
+                <span>{site.city}&rsquo;s own ride app</span>
               </p>
               <h1 className="hero-title">
                 <span>{site.city},</span>
