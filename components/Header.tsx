@@ -30,7 +30,7 @@ export default function Header(_props: { startLight?: boolean }) {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="header-logo" aria-label={`${site.name} home`}>
-          <Image src="/brand/tooranto-lockup-blue.png" alt="Tooranto" width={514} height={178} priority sizes="132px" className="header-logo-img" />
+          <Image src="/brand/tooranto-lockup-blue.svg" alt="Tooranto" width={1389} height={450} priority unoptimized className="header-logo-img" />
         </Link>
         <nav aria-label="Main" className="header-nav">
           {links.map((l) => (

@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          <Image src="/brand/tooranto-lockup-white.png" alt="Tooranto" width={514} height={178} sizes="190px" className="footer-logo" />
+          <Image src="/brand/tooranto-lockup-white.svg" alt="Tooranto" width={1389} height={450} unoptimized className="footer-logo" />
           <p className="footer-blurb">Rides, parcels and safer nights for {site.city}. A {site.parent} company.</p>
           <ul className="footer-mails">
             {site.team.map((member) => (

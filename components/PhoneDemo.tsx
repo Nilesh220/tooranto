@@ -121,7 +121,7 @@ export default function PhoneDemo() {
           <div className={`ph-screen ${active === 0 ? "is-on" : ""}`}>
             <MapBg />
             <div className="ph-top">
-              <Image src="/brand/tooranto-mark-blue.png" alt="" width={30} height={30} />
+              <Image src="/brand/tooranto-mark-blue.svg" alt="" width={30} height={30} unoptimized />
               <div className="ph-search">
                 <span className="ph-dot is-green" />
                 <span>
@@ -175,7 +175,7 @@ export default function PhoneDemo() {
             <div className="ph-sheet">
               <div className="ph-handle" />
               <div className="ph-captain">
-                <Image src="/brand/tooranto-mark-blue.png" alt="" width={44} height={44} />
+                <Image src="/brand/tooranto-mark-blue.svg" alt="" width={44} height={44} unoptimized />
                 <span>
                   <small>Your captain</small>
                   Arriving in 2 min

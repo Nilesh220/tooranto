@@ -11,7 +11,7 @@ The live, interactive version is at **/brand** on the site.
 - Clear space: half the circle's height on every side.
 - Minimum size: mark 24 px (8 mm print), lockup 120 px wide (30 mm).
 - Don't stretch, recolour, add effects, rearrange, put the blue lockup on blue, or place it on busy photos.
-- Files: `public/brand/`. For print, ask your designer for SVG/vector versions of these PNGs.
+- Files: `public/brand/` (vector SVGs and high-resolution PNGs).
 
 ## Colour
 | Name | Hex | Use |

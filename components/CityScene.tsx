@@ -63,7 +63,7 @@ export default function CityScene({ night = false, focusX = 0, labels = false, z
             </span>
           </div>
           <div ref={captain} className="city-label is-captain">
-            <Image src="/brand/tooranto-mark-blue.png" alt="" width={28} height={28} />
+            <Image src="/brand/tooranto-mark-blue.svg" alt="" width={28} height={28} unoptimized />
             <span>
               <b>Captain</b> 2 min away
             </span>

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 };
 
 const logos = [
-  { file: "tooranto-lockup-blue.png", name: "Primary lockup", use: "Default. Use on white or very light backgrounds.", w: 514, h: 178, bg: "light" },
-  { file: "tooranto-lockup-graphite.png", name: "Graphite lockup", use: "For one-colour print and serious, formal layouts.", w: 512, h: 180, bg: "light" },
-  { file: "tooranto-lockup-white.png", name: "Reversed lockup", use: "For Graphite or dark photo backgrounds.", w: 514, h: 178, bg: "dark" },
-  { file: "tooranto-mark-blue.png", name: "Circle mark", use: "App icon, social avatars, favicons and small spaces.", w: 178, h: 178, bg: "light" },
-  { file: "tooranto-mark-graphite.png", name: "Graphite mark", use: "Avatar or stamp where blue would clash.", w: 176, h: 176, bg: "light" },
-  { file: "tooranto-wordmark.png", name: "Wordmark", use: "Only where the mark already appears nearby.", w: 306, h: 66, bg: "light" },
+  { base: "tooranto-lockup-blue", name: "Primary lockup", use: "Default. Use on white or very light backgrounds.", w: 1389, h: 450, bg: "light" },
+  { base: "tooranto-lockup-graphite", name: "Graphite lockup", use: "For one-colour print and serious, formal layouts.", w: 1389, h: 450, bg: "light" },
+  { base: "tooranto-lockup-white", name: "Reversed lockup", use: "For Graphite or dark photo backgrounds.", w: 1389, h: 450, bg: "dark" },
+  { base: "tooranto-mark-blue", name: "Circle mark", use: "App icon, social avatars, favicons and small spaces.", w: 508, h: 508, bg: "light" },
+  { base: "tooranto-mark-graphite", name: "Graphite mark", use: "Avatar or stamp where blue would clash.", w: 508, h: 508, bg: "light" },
+  { base: "tooranto-wordmark", name: "Wordmark", use: "Only where the mark already appears nearby.", w: 837, h: 156, bg: "light" },
 ] as const;
 
 const typeScale = [
@@ -85,14 +85,14 @@ export default function BrandPage() {
             </Reveal>
             <div className="logo-grid">
               {logos.map((l, i) => (
-                <Reveal key={l.file} delay={i * 60} className="logo-card" as="article">
+                <Reveal key={l.base} delay={i * 60} className="logo-card" as="article">
                   <div className={`logo-stage ${l.bg === "dark" ? "is-dark" : ""}`}>
                     <Image
-                      src={`/brand/${l.file}`}
+                      src={`/brand/${l.base}.svg`}
                       alt={l.name}
                       width={l.w}
                       height={l.h}
-                      sizes="280px"
+                      unoptimized
                       className={l.w === l.h ? "logo-img-square" : "logo-img-wide"}
                     />
                   </div>
@@ -101,9 +101,14 @@ export default function BrandPage() {
                       <h3 className="logo-name">{l.name}</h3>
                       <p className="logo-use">{l.use}</p>
                     </div>
-                    <a href={`/brand/${l.file}`} download className="icon-btn" aria-label={`Download ${l.name}`}>
-                      <DownloadIcon size={20} />
-                    </a>
+                    <div className="logo-actions">
+                      <a href={`/brand/${l.base}.svg`} download className="dl-pill" aria-label={`Download ${l.name} SVG`}>
+                        <DownloadIcon size={14} /> SVG
+                      </a>
+                      <a href={`/brand/${l.base}.png`} download className="dl-pill" aria-label={`Download ${l.name} PNG`}>
+                        <DownloadIcon size={14} /> PNG
+                      </a>
+                    </div>
                   </div>
                 </Reveal>
               ))}
@@ -114,7 +119,7 @@ export default function BrandPage() {
                 <h3 className="rule-title">Clear space</h3>
                 <div className="clearspace" aria-hidden="true">
                   <span className="clearspace-box">
-                    <Image src="/brand/tooranto-mark-blue.png" alt="" width={178} height={178} className="clearspace-img" />
+                    <Image src="/brand/tooranto-mark-blue.svg" alt="" width={508} height={508} unoptimized className="clearspace-img" />
                   </span>
                 </div>
                 <p className="rule-text">
@@ -126,11 +131,11 @@ export default function BrandPage() {
                 <h3 className="rule-title">Minimum size</h3>
                 <div className="minsize" aria-hidden="true">
                   <div>
-                    <Image src="/brand/tooranto-mark-blue.png" alt="" width={24} height={24} />
+                    <Image src="/brand/tooranto-mark-blue.svg" alt="" width={24} height={24} unoptimized />
                     <span>24 px</span>
                   </div>
                   <div>
-                    <Image src="/brand/tooranto-lockup-blue.png" alt="" width={120} height={42} />
+                    <Image src="/brand/tooranto-lockup-blue.svg" alt="" width={120} height={39} unoptimized />
                     <span>120 px</span>
                   </div>
                 </div>
